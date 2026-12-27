@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#062E26">
+  <title>Login – Secret Memory Vault 2027</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">🔐</span>
+        <span>Memory Vault</span>
+        <span class="brand-year">2027</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+        <span aria-hidden="true">☰</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Authentication navigation">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/vault/demo" class="nav-link">Preview Vault</a>
+        <a href="/register" class="btn btn-secondary btn-sm">Create Vault</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container auth-main">
+    <section class="auth-card" aria-labelledby="login-title">
+      <div class="auth-header">
+        <div class="auth-icon" aria-hidden="true">🔐</div>
+        <h1 id="login-title">Unlock Your Vault</h1>
+        <p>Log in to open your Secret Memory Vault and read your 2027 letters.</p>
+      </div>
+
+      <div class="auth-alert-slot">
+        <div id="login-alert" class="alert" role="alert" hidden></div>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">Email or Username</label>
+          <input
+            type="text"
+            id="email"
+            name="email"
+            class="input"
+            placeholder="you@example.com or yourname"
+            autocomplete="username"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="next"
+            required
+            data-error="email-error"
+          >
+          <span id="email-error" class="error-msg">Please enter your email or username.</span>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="input"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              enterkeyhint="done"
+              required
+              data-error="password-error"
+            >
+            <button
+              type="button"
+              class="password-toggle"
+              data-toggle-password="password"
+              aria-pressed="false"
+              aria-label="Show password"
+            >Show</button>
+          </div>
+          <span id="password-error" class="error-msg">Please enter your password.</span>
+        </div>
+
+        <div class="auth-meta">
+          <button type="button" id="open-forgot-dialog" class="text-link-btn">Forgot password?</button>
+        </div>
+
+        <button type="submit" id="login-submit" class="btn btn-primary btn-full">
+          Unlock My Vault
+        </button>
+      </form>
+
+      <p class="auth-footer">
+        Don't have a Secret Memory Vault yet?
+        <a href="/register">Create your vault</a>
+      </p>
+    </section>
+  </main>
+
+  <!-- Forgot Password Native Modal -->
+  <dialog id="forgot-dialog" closedby="any" aria-labelledby="forgot-title">
+    <div class="confirm-sheet">
+      <h2 id="forgot-title">Reset Your Password</h2>
+      <p>Enter the email address connected to your Yearbook account and we'll explain the reset status.</p>
+
+      <div class="auth-alert-slot">
+        <div id="forgot-alert" class="alert" role="status" hidden></div>
+      </div>
+
+      <form id="forgot-form" novalidate>
+        <div class="field">
+          <label for="forgot-email">Email Address</label>
+          <input
+            type="email"
+            id="forgot-email"
+            name="email"
+            class="input"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-ghost" data-close-dialog>Close</button>
+          <button type="submit" class="btn btn-primary">Send Reset Instructions</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/auth.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#062E26">
+  <title>Leave a Memory Inside the Vault – 2027</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/vault.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">🔐</span>
+        <span>Memory Vault</span>
+        <span class="brand-year">2027</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+        <span aria-hidden="true">☰</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="#" class="nav-link" data-back-vault>Back to Vault</a>
+        <a href="/register" class="btn btn-secondary btn-sm">Create Your Vault</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container page-section">
+    <div class="send-layout">
+      <div id="send-loading" class="loading-state">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Preparing golden envelope &amp; wax seal...</p>
+      </div>
+
+      <div id="send-not-found" class="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">🔐</div>
+        <h3>Secret Memory Vault Not Found</h3>
+        <p id="send-not-found-msg">We couldn't find that vault. Want to create your own Secret Memory Vault instead?</p>
+        <a href="/register" class="btn btn-primary">Create Your Vault</a>
+      </div>
+
+      <section id="send-form-wrap" class="send-card" hidden aria-labelledby="send-heading">
+        <div class="send-header">
+          <span class="eyebrow">✉️ No Account Needed</span>
+          <h1 id="send-heading">Leave a Memory Inside the Vault</h1>
+          <p id="send-subheading">Share a special memory from 2026 and a heartfelt wish for 2027.</p>
+        </div>
+
+        <div class="mb-1-25">
+          <div id="send-alert" class="alert" role="alert" hidden></div>
+        </div>
+
+        <form id="send-wish-form" novalidate>
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="website">Leave this blank</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="senderName">Your Name</label>
+            <input
+              type="text"
+              id="senderName"
+              name="senderName"
+              class="input"
+              placeholder="Enter your name (optional)..."
+              maxlength="60"
+              enterkeyhint="next"
+            >
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="isAnonymous" name="isAnonymous">
+            <label for="isAnonymous">Seal anonymously (hide my name)</label>
+          </div>
+
+          <div class="field">
+            <div class="char-row">
+              <label for="memoryText">Your Memory of 2026 *</label>
+              <span id="memory-count" class="char-count">0 / 1500</span>
+            </div>
+            <textarea
+              id="memoryText"
+              name="memoryText"
+              class="textarea"
+              placeholder="Remember when we...? Write a moment you'll always cherish."
+              minlength="5"
+              maxlength="1500"
+              required
+              data-error="memory-error"
+            ></textarea>
+            <span id="memory-error" class="error-msg">Please write a memory of 2026 (at least 5 characters).</span>
+          </div>
+
+          <div class="field">
+            <div class="char-row">
+              <label for="wishText">Your Wish for 2027 *</label>
+              <span id="wish-count" class="char-count">0 / 1500</span>
+            </div>
+            <textarea
+              id="wishText"
+              name="wishText"
+              class="textarea"
+              placeholder="In 2027, I wish you..."
+              minlength="5"
+              maxlength="1500"
+              required
+              data-error="wish-error"
+            ></textarea>
+            <span id="wish-error" class="error-msg">Please write a wish for 2027 (at least 5 characters).</span>
+          </div>
+
+          <fieldset class="style-picker">
+            <legend>Choose your wax seal &amp; envelope</legend>
+            <div class="style-options">
+              <div class="style-option">
+                <input type="radio" id="style-gold" name="giftStyle" value="gold" checked>
+                <label for="style-gold">
+                  <span class="emoji" aria-hidden="true">✦</span>
+                  <span>Gold Seal</span>
+                </label>
+              </div>
+              <div class="style-option">
+                <input type="radio" id="style-envelope" name="giftStyle" value="envelope">
+                <label for="style-envelope">
+                  <span class="emoji" aria-hidden="true">✉️</span>
+                  <span>Parchment</span>
+                </label>
+              </div>
+              <div class="style-option">
+                <input type="radio" id="style-ribbon" name="giftStyle" value="ribbon">
+                <label for="style-ribbon">
+                  <span class="emoji" aria-hidden="true">❖</span>
+                  <span>Crest Seal</span>
+                </label>
+              </div>
+              <div class="style-option">
+                <input type="radio" id="style-card" name="giftStyle" value="card">
+                <label for="style-card">
+                  <span class="emoji" aria-hidden="true">✧</span>
+                  <span>Royal Card</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <button type="submit" id="send-submit" class="btn btn-primary btn-full">
+            Seal My Message
+          </button>
+
+          <p class="inline-note">
+            Text letters only — sealed safely inside the vault.
+          </p>
+        </form>
+      </section>
+
+      <!-- Golden Envelope Confirmation Animation -->
+      <section id="send-success" class="send-card success-panel" hidden aria-live="polite">
+        <div class="sealed-envelope-anim" aria-hidden="true">
+          <span class="seal-dot">✦</span>
+        </div>
+        <h2>Sealed in Gold!</h2>
+        <p id="success-desc">Your message has been safely sealed inside the vault!</p>
+        <div class="success-actions">
+          <a href="#" class="btn btn-primary" data-back-vault>Back to Vault</a>
+          <button type="button" id="send-another-btn" class="btn btn-secondary">Leave Another Memory</button>
+          <a href="/register" class="btn btn-ghost">Create Your Own Vault</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/send.js" defer></script>
+</body>
+</html>

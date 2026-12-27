@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Unlock the Memories of 2026. Create your Secret Memory Vault for 2027 and collect heartfelt letters and New Year wishes from friends.">
+  <meta name="theme-color" content="#062E26">
+  <title>Secret Memory Vault – New Year 2027</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="Secret Memory Vault 2027 Home">
+        <span class="brand-mark" aria-hidden="true">🔐</span>
+        <span>Memory Vault</span>
+        <span class="brand-year">2027</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Open navigation menu"
+      >
+        <span aria-hidden="true">☰</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="/vault/demo" class="nav-link">Preview Vault</a>
+        <div data-auth-nav class="auth-nav-group">
+          <a href="/login" class="nav-link">Login</a>
+          <a href="/register" class="btn btn-primary btn-sm">Create Your Vault</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Cinematic Hero Section -->
+    <section class="container hero">
+      <div class="hero-copy">
+        <span class="eyebrow">✦ Secret Memory Vault 2027</span>
+
+        <h1 class="hero-title">
+          Unlock the Memories of 2026
+          <span class="accent">A private vault for heartfelt 2027 wishes.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Every friendship has a story. Every memory deserves a place. Open your Secret Memory Vault
+          and discover heartfelt wishes for 2027.
+        </p>
+
+        <div class="hero-actions">
+          <a href="/dashboard" id="open-vault-cta" class="btn btn-primary">Open Your Memory Vault</a>
+          <a href="/register" class="btn btn-secondary">Create Your Vault</a>
+        </div>
+
+        <p class="hero-note">
+          <span aria-hidden="true">✉️</span>
+          Friends seal letters without signing up. Pure words — no photo or video clutter.
+        </p>
+
+        <!-- Live Countdown to Jan 1, 2027 IST -->
+        <div class="countdown-card" data-countdown aria-label="Countdown to New Year 2027">
+          <div class="countdown-label">
+            <span>Vault Unlocks For 2027</span>
+            <span class="countdown-tz">IST (Asia/Kolkata)</span>
+          </div>
+          <div class="countdown-grid">
+            <div class="countdown-unit">
+              <span class="countdown-num" data-unit="days">00</span>
+              <span class="countdown-name">Days</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-num" data-unit="hours">00</span>
+              <span class="countdown-name">Hours</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-num" data-unit="minutes">00</span>
+              <span class="countdown-name">Minutes</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-num" data-unit="seconds">00</span>
+              <span class="countdown-name">Seconds</span>
+            </div>
+          </div>
+          <div class="countdown-celebration" hidden>Happy New Year 2027! 🎉</div>
+        </div>
+      </div>
+
+      <!-- Interactive Antique Golden Treasure Vault Door -->
+      <div class="hero-visual">
+        <div class="vault-aura" aria-hidden="true"></div>
+
+        <button
+          type="button"
+          id="hero-vault-trigger"
+          class="vault-stage-btn"
+          aria-label="Unlock and open your Secret Memory Vault"
+        >
+          <div class="vault-frame">
+            <!-- Warm Golden Interior Revealed When Door Swings Open -->
+            <div class="vault-interior" aria-hidden="true">
+              <div class="vault-interior-glow">
+                <span class="spark">✦</span>
+                <strong>2026–2027</strong>
+                <span>Letters Waiting Inside</span>
+              </div>
+            </div>
+
+            <!-- Swinging Antique Vault Door -->
+            <div class="vault-door">
+              <svg class="vault-door-svg" viewBox="0 0 320 320" fill="none" role="img" aria-label="Antique golden treasure vault door with circular combination lock">
+                <defs>
+                  <linearGradient id="goldRim" x1="20" y1="20" x2="300" y2="300" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFF4DC"/>
+                    <stop offset="45%" stop-color="#D4AF37"/>
+                    <stop offset="100%" stop-color="#8E6F23"/>
+                  </linearGradient>
+                  <radialGradient id="dialFace" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#0B3D32"/>
+                    <stop offset="75%" stop-color="#062E26"/>
+                    <stop offset="100%" stop-color="#041915"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Outer mechanical frame & corner rivets -->
+                <rect x="14" y="14" width="292" height="292" rx="22" stroke="url(#goldRim)" stroke-width="4" fill="none" opacity="0.85"/>
+                <rect x="28" y="28" width="264" height="264" rx="16" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+                <!-- Corner Bolts -->
+                <circle cx="34" cy="34" r="5" fill="#D4AF37"/>
+                <circle cx="286" cy="34" r="5" fill="#D4AF37"/>
+                <circle cx="34" cy="286" r="5" fill="#D4AF37"/>
+                <circle cx="286" cy="286" r="5" fill="#D4AF37"/>
+
+                <!-- Hinge Bars -->
+                <rect x="6" y="64" width="14" height="44" rx="5" fill="url(#goldRim)"/>
+                <rect x="6" y="212" width="14" height="44" rx="5" fill="url(#goldRim)"/>
+
+                <!-- Locking Bolts on Right -->
+                <rect x="298" y="96" width="14" height="20" rx="4" fill="url(#goldRim)"/>
+                <rect x="298" y="204" width="14" height="20" rx="4" fill="url(#goldRim)"/>
+
+                <!-- Outer Circular Combination Ring -->
+                <circle cx="160" cy="160" r="102" fill="url(#dialFace)" stroke="url(#goldRim)" stroke-width="6"/>
+                <circle cx="160" cy="160" r="88" stroke="#F4D58D" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="3 7"/>
+
+                <!-- Rotating Combination Wheel & Spokes -->
+                <g class="vault-dial">
+                  <circle cx="160" cy="160" r="70" fill="#071A16" stroke="url(#goldRim)" stroke-width="4"/>
+                  <line x1="160" y1="90" x2="160" y2="230" stroke="url(#goldRim)" stroke-width="6" stroke-linecap="round"/>
+                  <line x1="90" y1="160" x2="230" y2="160" stroke="url(#goldRim)" stroke-width="6" stroke-linecap="round"/>
+                  <line x1="110" y1="110" x2="210" y2="210" stroke="#D4AF37" stroke-opacity="0.65" stroke-width="3.5" stroke-linecap="round"/>
+                  <line x1="210" y1="110" x2="110" y2="210" stroke="#D4AF37" stroke-opacity="0.65" stroke-width="3.5" stroke-linecap="round"/>
+
+                  <!-- Dial Handles -->
+                  <circle cx="160" cy="90" r="7" fill="#F4D58D" stroke="#8E6F23" stroke-width="2"/>
+                  <circle cx="160" cy="230" r="7" fill="#F4D58D" stroke="#8E6F23" stroke-width="2"/>
+                  <circle cx="90" cy="160" r="7" fill="#F4D58D" stroke="#8E6F23" stroke-width="2"/>
+                  <circle cx="230" cy="160" r="7" fill="#F4D58D" stroke="#8E6F23" stroke-width="2"/>
+
+                  <!-- Center Escutcheon & Glowing Keyhole -->
+                  <circle cx="160" cy="160" r="28" fill="#0B3D32" stroke="url(#goldRim)" stroke-width="3.5"/>
+                  <g class="vault-keyhole-glow">
+                    <circle cx="160" cy="154" r="6.5" fill="#F4D58D"/>
+                    <path d="M156 157L153.5 173H166.5L164 157Z" fill="#F4D58D"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div id="vault-burst" class="vault-burst" aria-hidden="true"></div>
+        </button>
+
+        <span class="vault-caption">
+          <span aria-hidden="true">✦</span> Click the vault door to turn the lock &amp; enter
+        </span>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Private &amp; Timeless</span>
+          <h2 class="section-title">How Your Secret Vault Works</h2>
+          <p class="section-desc">
+            Three effortless steps to turn 2026's favorite moments into sealed golden letters for 2027.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="glass-card">
+            <div class="step-num">1</div>
+            <h3>Create Your Vault</h3>
+            <p>
+              Register in seconds to claim your personal vault link, like
+              <code>/vault/yourname</code>, secured for you alone.
+            </p>
+          </article>
+
+          <article class="glass-card">
+            <div class="step-num">2</div>
+            <h3>Invite Close Friends</h3>
+            <p>
+              Share your link on WhatsApp or anywhere else. Friends can seal a 2026 memory and 2027 wish inside your vault without creating an account.
+            </p>
+          </article>
+
+          <article class="glass-card">
+            <div class="step-num">3</div>
+            <h3>Break the Wax Seal</h3>
+            <p>
+              Log in to your Secret Memory Vault to unseal every golden envelope, star your favorite letters, and treasure them all year.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Crafted Like Keepsake Stationery</span>
+          <h2 class="section-title">Designed for Meaningful Words</h2>
+          <p class="section-desc">
+            No noisy feeds. No photo uploads. Just sealed golden letters and honest New Year wishes stored safely in your private vault.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="glass-card">
+            <div class="feature-icon" aria-hidden="true">✉️</div>
+            <h3>Sealed Golden Envelopes</h3>
+            <p>
+              Each message rests inside your vault as an antique gold envelope with a wax seal that opens into a parchment letter.
+            </p>
+          </article>
+
+          <article class="glass-card">
+            <div class="feature-icon" aria-hidden="true">🕶️</div>
+            <h3>Optional Anonymous Notes</h3>
+            <p>
+              Friends can choose anonymous mode to leave an honest note of gratitude or encouragement in complete privacy.
+            </p>
+          </article>
+
+          <article class="glass-card">
+            <div class="feature-icon" aria-hidden="true">🔐</div>
+            <h3>Private Owner Access</h3>
+            <p>
+              Visitors can drop memories into your closed vault, while only you can unlock the vault and read the letters inside.
+            </p>
+          </article>
+
+          <article class="glass-card">
+            <div class="feature-icon" aria-hidden="true">📱</div>
+            <h3>Effortless on Mobile</h3>
+            <p>
+              Smooth animations and clean forms make it easy for friends to seal a wish straight from a WhatsApp link.
+            </p>
+          </article>
+
+          <article class="glass-card">
+            <div class="feature-icon" aria-hidden="true">⏳</div>
+            <h3>Live IST Countdown</h3>
+            <p>
+              Follow the final days, hours, minutes, and seconds to 2027 in Asia/Kolkata time.
+            </p>
+          </article>
+
+          <article class="glass-card">
+            <div class="feature-icon" aria-hidden="true">🔗</div>
+            <h3>One-Tap Sharing</h3>
+            <p>
+              Copy your unique vault link, use native mobile share, or send a ready-made WhatsApp invitation in one click.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA Banner -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <h2>Seal Your 2026 Stories Before Midnight</h2>
+          <p>
+            Give the people who made your 2026 unforgettable a quiet, luxurious place to leave words you will still cherish years from now.
+          </p>
+          <div class="hero-actions">
+            <a href="/register" class="btn btn-primary">Create Your Vault</a>
+            <a href="/vault/demo" class="btn btn-secondary">Preview Public Vault</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Secret Memory Vault – New Year 2027. A private digital time capsule.</p>
+      <div class="footer-links">
+        <a href="/vault/demo">Demo Vault</a>
+        <a href="/login">Login</a>
+        <a href="/register">Create Vault</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

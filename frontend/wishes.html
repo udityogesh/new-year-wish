@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#062E26">
+  <title>Vault Letters – Secret Memory Vault 2027</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/dashboard" class="brand">
+        <span class="brand-mark" aria-hidden="true">🔐</span>
+        <span>Memory Vault</span>
+        <span class="brand-year">2027</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+        <span aria-hidden="true">☰</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Dashboard navigation">
+        <a href="/dashboard" class="nav-link">My Vault</a>
+        <a href="/wishes" class="nav-link" aria-current="page">All Letters</a>
+        <button type="button" class="btn btn-ghost btn-sm" data-logout>Log Out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container page-section">
+    <div class="section-bar mb-1-25">
+      <div>
+        <span class="eyebrow">✉️ Private Vault Archive</span>
+        <h1 class="page-title-lg">Vault Letters</h1>
+      </div>
+      <a href="/dashboard" class="btn btn-secondary btn-sm">← Back to My Vault</a>
+    </div>
+
+    <div class="wishes-toolbar">
+      <div class="filter-tabs" role="group" aria-label="Filter wishes">
+        <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">
+          All (<span id="count-all">0</span>)
+        </button>
+        <button type="button" class="filter-tab" data-filter="favorites" aria-pressed="false">
+          ★ Favorites (<span id="count-fav">0</span>)
+        </button>
+      </div>
+
+      <div class="toolbar-controls">
+        <label for="search-input" class="visually-hidden">Search wishes</label>
+        <input type="search" id="search-input" class="input" placeholder="Search sender or memory...">
+
+        <label for="sort-select" class="visually-hidden">Sort wishes</label>
+        <select id="sort-select" class="select">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="vault-lock-banner" class="vault-lock-banner" hidden>
+      <span>🔒 <strong>Time-Locked Until Midnight:</strong> Letters will automatically unlock on <strong>January 1, 2027 at 12:00 AM IST</strong>.</span>
+    </div>
+
+    <div id="wishes-error" class="alert mb-1" role="alert" hidden></div>
+
+    <div id="wishes-loading" class="loading-state">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading your memories...</p>
+    </div>
+
+    <div id="wishes-list"></div>
+
+    <div class="load-more-wrap">
+      <button type="button" id="load-more-wishes" class="btn btn-secondary" hidden>Load More Wishes</button>
+    </div>
+  </main>
+
+  <!-- Letter-Style Greeting Card Modal -->
+  <dialog id="letter-dialog" closedby="any" aria-labelledby="letter-title">
+    <article class="letter-sheet">
+      <button type="button" class="letter-close" data-close-dialog aria-label="Close letter">×</button>
+      <div class="letter-seal" data-letter-seal aria-hidden="true">✦</div>
+
+      <p class="letter-label">From</p>
+      <h1 id="letter-title" class="letter-from" data-letter-from>Best Friend</h1>
+
+      <div class="letter-block">
+        <p class="letter-label">A Memory From 2026</p>
+        <p class="letter-quote" data-letter-memory></p>
+      </div>
+
+      <div class="letter-block">
+        <p class="letter-label">My Wish For Your 2027</p>
+        <p class="letter-quote" data-letter-wish></p>
+      </div>
+
+      <div class="letter-signoff">
+        <strong>Happy New Year 2027! ✦</strong>
+        <span class="letter-date" data-letter-date></span>
+      </div>
+
+      <div class="letter-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-close-dialog>Close Letter</button>
+      </div>
+    </article>
+  </dialog>
+
+  <!-- Confirm Delete Modal -->
+  <dialog id="delete-dialog" closedby="any" aria-labelledby="delete-title">
+    <div class="confirm-sheet">
+      <h2 id="delete-title">Delete this letter?</h2>
+      <p>This will permanently remove this letter from your Secret Memory Vault and cannot be undone.</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog autofocus>Keep Letter</button>
+        <button type="button" id="confirm-delete-btn" class="btn btn-danger">Delete Letter</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Locked Until Jan 1 Midnight Modal -->
+  <dialog id="locked-dialog" closedby="any" aria-labelledby="locked-title">
+    <div class="confirm-sheet">
+      <h2 id="locked-title">🔒 Sealed Until Midnight</h2>
+      <p>
+        This secret letter from <strong data-locked-sender>your friend</strong> is safely locked inside your vault.
+        All letters unlock automatically on <strong>January 1, 2027 at 12:00 AM IST</strong>!
+      </p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-primary" data-close-dialog autofocus>Got It</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Secret Memory Vault – New Year 2027</p>
+      <div class="footer-links">
+        <a href="/dashboard">My Vault</a>
+        <a href="/">Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/wishes.js" defer></script>
+</body>
+</html>

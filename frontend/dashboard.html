@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#062E26">
+  <title>My Secret Memory Vault – 2027</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/dashboard" class="brand">
+        <span class="brand-mark" aria-hidden="true">🔐</span>
+        <span>Memory Vault</span>
+        <span class="brand-year">2027</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+        <span aria-hidden="true">☰</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Dashboard navigation">
+        <a href="/dashboard" class="nav-link" aria-current="page">My Vault</a>
+        <a href="/wishes" class="nav-link">All Letters</a>
+        <a href="#" class="nav-link" data-my-vault-link>Public Vault</a>
+        <button type="button" class="btn btn-ghost btn-sm" data-logout>Log Out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container page-section">
+    <div id="dashboard-loading" class="loading-state">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Unlocking your Secret Memory Vault...</p>
+    </div>
+
+    <div id="dashboard-error" class="alert" role="alert" hidden></div>
+
+    <div id="dashboard-content" hidden>
+      <!-- Vault Owner Hero -->
+      <section class="dashboard-hero">
+        <div>
+          <span class="eyebrow">✦ Private Vault Owner</span>
+          <h1 id="welcome-heading">My Secret Memory Vault</h1>
+          <p class="subtitle">Your collection of beautiful memories and wishes for 2027.</p>
+          <div id="vault-counter-pill" class="vault-counter-pill">
+            <span aria-hidden="true">✉️</span>
+            <span id="vault-counter-text">Your vault contains 0 beautiful memories.</span>
+          </div>
+          <div class="dashboard-hero-actions">
+            <a href="#vault-chamber" class="btn btn-primary">Open Vault Letters</a>
+            <a href="/wishes" class="btn btn-secondary">Manage All Letters</a>
+            <a href="#" class="btn btn-ghost" data-my-vault-link>Preview Public Link</a>
+          </div>
+        </div>
+
+        <div class="countdown-card" data-countdown aria-label="Countdown to New Year 2027">
+          <div class="countdown-label">
+            <span>New Year 2027</span>
+            <span class="countdown-tz">IST</span>
+          </div>
+          <div class="countdown-grid">
+            <div class="countdown-unit">
+              <span class="countdown-num" data-unit="days">00</span>
+              <span class="countdown-name">Days</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-num" data-unit="hours">00</span>
+              <span class="countdown-name">Hrs</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-num" data-unit="minutes">00</span>
+              <span class="countdown-name">Min</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-num" data-unit="seconds">00</span>
+              <span class="countdown-name">Sec</span>
+            </div>
+          </div>
+          <div class="countdown-celebration" hidden>Happy New Year 2027! 🎉</div>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <section class="stats-grid" aria-label="Your Vault statistics">
+        <div class="stat-card">
+          <span class="stat-label"><span aria-hidden="true">✉️</span> Total Messages Received</span>
+          <span id="stat-wishes" class="stat-value">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label"><span aria-hidden="true">★</span> Favorite Messages</span>
+          <span id="stat-favorites" class="stat-value">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label"><span aria-hidden="true">💛</span> Friends Who Wrote</span>
+          <span id="stat-friends" class="stat-value">0</span>
+        </div>
+      </section>
+
+      <!-- Vault Lock Notice (hidden automatically on Jan 1, 2027 12:00 AM IST) -->
+      <div id="vault-lock-banner" class="vault-lock-banner" hidden>
+        <span>🔒 <strong>Time-Locked Until Midnight:</strong> All letters inside your vault will automatically unlock on <strong>January 1, 2027 at 12:00 AM IST</strong>.</span>
+      </div>
+
+      <!-- Open Treasure Vault Chamber with Sealed Golden Envelopes -->
+      <section id="vault-chamber" class="vault-chamber" aria-labelledby="chamber-heading">
+        <div class="vault-chamber-head">
+          <div>
+            <h2 id="chamber-heading">Inside Your Open Treasure Vault</h2>
+            <p>Click any sealed golden envelope to break the wax seal and read the letter inside.</p>
+          </div>
+          <a href="/wishes" class="btn btn-secondary btn-sm">Filter &amp; Sort All →</a>
+        </div>
+
+        <div id="vault-envelopes-slot"></div>
+      </section>
+
+      <!-- Share Link Panel -->
+      <section class="share-panel" aria-labelledby="share-heading">
+        <h2 id="share-heading">Invite Friends to Leave a Memory</h2>
+        <p>Share your unique vault link. Friends can seal a 2026 memory and 2027 wish without creating an account.</p>
+
+        <div class="share-url-row">
+          <label for="vault-url-input" class="visually-hidden">Your unique Secret Memory Vault URL</label>
+          <input id="vault-url-input" type="text" class="share-url-input" readonly>
+          <button type="button" class="btn btn-primary" data-share-copy>Copy Vault Link</button>
+        </div>
+
+        <div class="share-actions">
+          <a href="#" class="btn btn-whatsapp btn-sm" data-share-whatsapp>Share on WhatsApp</a>
+          <button type="button" class="btn btn-secondary btn-sm" data-share-native hidden>Share…</button>
+        </div>
+      </section>
+
+      <!-- Recent Messages -->
+      <section aria-labelledby="recent-heading">
+        <div class="section-bar">
+          <h2 id="recent-heading">Recent Messages</h2>
+          <a href="/wishes" class="btn btn-ghost btn-sm">View All Letters →</a>
+        </div>
+        <div id="recent-wishes-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Secret Letter Modal -->
+  <dialog id="letter-dialog" closedby="any" aria-labelledby="letter-title">
+    <article class="letter-sheet">
+      <button type="button" class="letter-close" data-close-dialog aria-label="Close letter">×</button>
+      <div class="letter-seal" data-letter-seal aria-hidden="true">✦</div>
+
+      <p class="letter-label">From</p>
+      <h1 id="letter-title" class="letter-from" data-letter-from>Best Friend</h1>
+
+      <div class="letter-block">
+        <p class="letter-label">A Memory From 2026</p>
+        <p class="letter-quote" data-letter-memory></p>
+      </div>
+
+      <div class="letter-block">
+        <p class="letter-label">My Wish For Your 2027</p>
+        <p class="letter-quote" data-letter-wish></p>
+      </div>
+
+      <div class="letter-signoff">
+        <strong>Happy New Year 2027! ✦</strong>
+        <span class="letter-date" data-letter-date></span>
+      </div>
+
+      <div class="letter-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-close-dialog>Close Letter</button>
+      </div>
+    </article>
+  </dialog>
+
+  <!-- Locked Until Jan 1 Midnight Modal -->
+  <dialog id="locked-dialog" closedby="any" aria-labelledby="locked-title">
+    <div class="confirm-sheet">
+      <h2 id="locked-title">🔒 Sealed Until Midnight</h2>
+      <p>
+        This secret letter from <strong data-locked-sender>your friend</strong> is safely locked inside your vault.
+        All letters unlock automatically on <strong>January 1, 2027 at 12:00 AM IST</strong>!
+      </p>
+      <div class="countdown-card mb-1" data-countdown aria-label="Time until vault unlocks">
+        <div class="countdown-label">
+          <span>Unlocks In</span>
+          <span class="countdown-tz">IST</span>
+        </div>
+        <div class="countdown-grid">
+          <div class="countdown-unit">
+            <span class="countdown-num" data-unit="days">00</span>
+            <span class="countdown-name">Days</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-num" data-unit="hours">00</span>
+            <span class="countdown-name">Hrs</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-num" data-unit="minutes">00</span>
+            <span class="countdown-name">Min</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-num" data-unit="seconds">00</span>
+            <span class="countdown-name">Sec</span>
+          </div>
+        </div>
+        <div class="countdown-celebration" hidden>Unlocked! Refreshing your vault... 🎉</div>
+      </div>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-primary" data-close-dialog autofocus>Got It</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Secret Memory Vault – New Year 2027</p>
+      <div class="footer-links">
+        <a href="/wishes">All Letters</a>
+        <a href="#" data-my-vault-link>Public Vault</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/dashboard.js" defer></script>
+</body>
+</html>

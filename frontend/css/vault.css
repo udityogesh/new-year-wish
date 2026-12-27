@@ -1,0 +1,312 @@
+/* ==========================================================================
+   Public Vault Page (/vault/:username) & Send a Memory Form (/send/:username)
+   ========================================================================== */
+
+.demo-banner {
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.2rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+  color: var(--cream-warm);
+}
+
+.vault-public-stage {
+  max-width: 820px;
+  margin-inline: auto;
+  text-align: center;
+  border-radius: var(--radius-lg);
+  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.2rem, 4vw, 2.5rem);
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 28%, rgba(212, 175, 55, 0.16), transparent 68%),
+    linear-gradient(180deg, rgba(11, 61, 50, 0.72) 0%, rgba(7, 26, 22, 0.94) 100%);
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-soft);
+}
+
+.vault-public-stage h1 {
+  font-size: clamp(2rem, 1.35rem + 2.2vw, 3.1rem);
+  margin-top: 0.75rem;
+}
+
+.vault-owner-tag {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.4rem);
+  color: var(--gold-champagne);
+  margin-top: 0.35rem;
+}
+
+.closed-vault-showcase {
+  position: relative;
+  width: min(100%, 270px);
+  margin: 1.6rem auto 1.35rem;
+}
+
+.closed-vault-showcase svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.55));
+}
+
+.vault-public-copy {
+  max-width: 52ch;
+  margin: 0 auto 1.5rem;
+  color: var(--text-muted);
+  font-size: 1.02rem;
+}
+
+.vault-privacy-note {
+  margin-top: 1.25rem;
+  font-size: 0.86rem;
+  color: var(--text-dim);
+}
+
+.vault-inline-form-wrap {
+  max-width: 640px;
+  margin: 1.75rem auto 0;
+  text-align: left;
+  animation: fadeSlideIn 0.35s ease-out;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vault-share-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* ==========================================================================
+   Send a Memory & Wish Form Card
+   ========================================================================== */
+
+.send-layout {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.send-card {
+  background:
+    radial-gradient(circle at top right, rgba(212, 175, 55, 0.14), transparent 48%),
+    rgba(11, 61, 50, 0.82);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 4vw, 2.4rem);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(12px);
+}
+
+.send-header {
+  text-align: center;
+  margin-bottom: 1.65rem;
+}
+
+.send-header h2,
+.send-header h1 {
+  font-size: clamp(1.65rem, 1.3rem + 1.3vw, 2.25rem);
+  margin-top: 0.65rem;
+}
+
+.send-header p {
+  color: var(--text-muted);
+  margin-top: 0.45rem;
+}
+
+.char-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.char-count {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(5, 22, 18, 0.64);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 1.25rem;
+  cursor: pointer;
+}
+
+.checkbox-row input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--gold-antique);
+  cursor: pointer;
+}
+
+.checkbox-row label {
+  cursor: pointer;
+  color: var(--cream-warm);
+  font-size: 0.94rem;
+}
+
+/* Seal Style Picker */
+.style-picker {
+  border: none;
+  padding: 0;
+  margin: 0 0 1.4rem;
+}
+
+.style-picker legend {
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: var(--cream-warm);
+  margin-bottom: 0.55rem;
+}
+
+.style-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+
+.style-option {
+  position: relative;
+}
+
+.style-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.style-option label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 76px;
+  padding: 0.6rem 0.35rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(5, 22, 18, 0.72);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.style-option label .emoji {
+  font-size: 1.4rem;
+}
+
+.style-option input:checked + label {
+  border-color: var(--gold-antique);
+  background: rgba(212, 175, 55, 0.18);
+  color: var(--gold-champagne);
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.24);
+}
+
+.style-option input:focus-visible + label {
+  outline: 2.5px solid var(--gold-champagne);
+  outline-offset: 2px;
+}
+
+/* Sealed Golden Envelope Confirmation Animation */
+.success-panel {
+  text-align: center;
+  padding: 1.5rem 0.75rem;
+}
+
+.sealed-envelope-anim {
+  width: 112px;
+  height: 82px;
+  margin: 0 auto 1.25rem;
+  position: relative;
+  border-radius: 12px;
+  background: linear-gradient(155deg, var(--gold-champagne), var(--gold-antique));
+  border: 2px solid var(--cream-warm);
+  box-shadow: 0 16px 34px rgba(212, 175, 55, 0.35);
+  display: grid;
+  place-items: center;
+  animation: envelopeSealPop 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sealed-envelope-anim::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  background: rgba(142, 111, 35, 0.32);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.sealed-envelope-anim .seal-dot {
+  position: relative;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #a82828, #631111);
+  border: 2px solid var(--cream-warm);
+  color: var(--gold-champagne);
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+}
+
+@keyframes envelopeSealPop {
+  0% { transform: scale(0.4) translateY(16px); opacity: 0; }
+  60% { transform: scale(1.1) translateY(-4px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.success-panel h2 {
+  font-size: 1.75rem;
+  color: var(--gold-champagne);
+  margin-bottom: 0.55rem;
+}
+
+.success-panel p {
+  color: var(--cream-warm);
+  max-width: 44ch;
+  margin: 0 auto 1.5rem;
+}
+
+.success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+@media (max-width: 560px) {
+  .style-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
