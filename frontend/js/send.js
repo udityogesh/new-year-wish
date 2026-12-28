@@ -15,7 +15,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   const submitBtn = document.getElementById('send-submit');
 
   const senderInput = document.getElementById('senderName');
-  const anonCheckbox = document.getElementById('isAnonymous');
   const memoryInput = document.getElementById('memoryText');
   const wishInput = document.getElementById('wishText');
   const memoryCount = document.getElementById('memory-count');
@@ -60,14 +59,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     // ignore storage errors
   }
 
-  const syncAnon = () => {
-    const isAnon = anonCheckbox.checked;
-    senderInput.disabled = isAnon;
-    senderInput.placeholder = isAnon ? 'Hidden (Anonymous seal is on)' : 'Enter your name (optional)...';
-  };
-  anonCheckbox.addEventListener('change', syncAnon);
-  syncAnon();
-
   const updateCounters = () => {
     memoryCount.textContent = `${memoryInput.value.length} / 1500`;
     wishCount.textContent = `${wishInput.value.length} / 1500`;
@@ -83,10 +74,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!form.reportValidity()) return;
 
     const selectedStyle = form.querySelector('input[name="giftStyle"]:checked')?.value || 'gold';
-    const isAnonymous = anonCheckbox.checked;
-    const senderName = isAnonymous ? '' : senderInput.value.trim();
+    const senderName = senderInput.value.trim();
 
-    if (!isAnonymous && senderName) {
+    if (senderName) {
       try {
         localStorage.setItem('yearbook_pref_name', senderName);
       } catch {
@@ -105,7 +95,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           senderName,
           memoryText: memoryInput.value.trim(),
           wishText: wishInput.value.trim(),
-          isAnonymous,
+          isAnonymous: false,
           giftStyle: selectedStyle,
           website: document.getElementById('website').value,
         },
@@ -125,7 +115,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (anotherBtn) {
     anotherBtn.addEventListener('click', () => {
       form.reset();
-      syncAnon();
       updateCounters();
       submitBtn.disabled = false;
       submitBtn.textContent = 'Seal My Message';

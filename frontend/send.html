@@ -64,21 +64,20 @@
           </div>
 
           <div class="field">
-            <label for="senderName">Your Name</label>
+            <label for="senderName">Your Name *</label>
             <input
               type="text"
               id="senderName"
               name="senderName"
               class="input"
-              placeholder="Enter your name (optional)..."
+              placeholder="Enter your name..."
+              minlength="2"
               maxlength="60"
               enterkeyhint="next"
+              required
+              data-error="sender-error"
             >
-          </div>
-
-          <div class="checkbox-row">
-            <input type="checkbox" id="isAnonymous" name="isAnonymous">
-            <label for="isAnonymous">Seal anonymously (hide my name)</label>
+            <span id="sender-error" class="error-msg">Please enter your name (at least 2 characters).</span>
           </div>
 
           <div class="field">
