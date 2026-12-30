@@ -114,10 +114,10 @@ app.use('/api/*', (_req, res) => {
   res.status(404).json({ message: 'API endpoint not found.' });
 });
 
-// 8. Static frontend assets (cache CSS/JS briefly so updates appear quickly)
+// 8. Static frontend assets (etag: true gives fast 304 caching while immediately picking up new deploys)
 app.use(
   express.static(FRONTEND_DIR, {
-    maxAge: process.env.NODE_ENV === 'production' ? '1h' : 0,
+    maxAge: 0,
     etag: true,
   })
 );
